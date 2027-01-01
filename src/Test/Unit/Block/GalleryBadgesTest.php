@@ -35,10 +35,10 @@ class GalleryBadgesTest extends TestCase
      */
     public function testShowsTheBadgesOfTheProductOnTheGallery(): void
     {
-        $product = $this->createMock(Product::class);
+        $product = $this->createStub(Product::class);
         $badges = [new Badge('new', 'New', Position::TOP_LEFT)];
 
-        $currentProduct = $this->createMock(CurrentProduct::class);
+        $currentProduct = $this->createStub(CurrentProduct::class);
         $currentProduct->method('exists')->willReturn(true);
         $currentProduct->method('get')->willReturn($product);
 
@@ -50,7 +50,7 @@ class GalleryBadgesTest extends TestCase
         $block->expects($this->once())->method('setGallery')->with(true)->willReturnSelf();
         $block->method('toHtml')->willReturn('<span>New</span>');
 
-        $badgesFactory = $this->createMock(BadgesFactory::class);
+        $badgesFactory = $this->createStub(BadgesFactory::class);
         $badgesFactory->method('create')->willReturn($block);
 
         $this->assertSame('<span>New</span>', $this->render($currentProduct, $badgeProvider, $badgesFactory));
@@ -63,7 +63,7 @@ class GalleryBadgesTest extends TestCase
      */
     public function testShowsNothingWithoutProduct(): void
     {
-        $currentProduct = $this->createMock(CurrentProduct::class);
+        $currentProduct = $this->createStub(CurrentProduct::class);
         $currentProduct->method('exists')->willReturn(false);
 
         $badgeProvider = $this->createMock(BadgeProvider::class);
@@ -71,7 +71,7 @@ class GalleryBadgesTest extends TestCase
 
         $this->assertSame(
             '',
-            $this->render($currentProduct, $badgeProvider, $this->createMock(BadgesFactory::class))
+            $this->render($currentProduct, $badgeProvider, $this->createStub(BadgesFactory::class))
         );
     }
 
@@ -90,7 +90,7 @@ class GalleryBadgesTest extends TestCase
         BadgeProvider $badgeProvider,
         BadgesFactory $badgesFactory
     ): string {
-        $block = new GalleryBadges($this->createMock(Context::class), $currentProduct, $badgeProvider, $badgesFactory);
+        $block = new GalleryBadges($this->createStub(Context::class), $currentProduct, $badgeProvider, $badgesFactory);
 
         $html = (new ReflectionMethod($block, '_toHtml'))->invoke($block);
 
