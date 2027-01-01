@@ -1,0 +1,48 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
+use Infrangible\CatalogProductBadge\Block\Badges;
+use Magento\Framework\Escaper;
+
+/** @var Badges $block */
+/** @var Escaper $escaper */
+
+$content = $block->getContent();
+
+// Since Hyvä 1.5 the gallery already contains the badges, see the block GalleryBadges.
+if ($block->isGallery() && str_contains($content, 'data-infrangible-badges')) {
+    /* @noEscape */ echo $content;
+
+    return;
+}
+
+$tag = $block->isGallery() ? 'div' : 'span';
+$class = 'infrangible-badges-container' . ($block->isGallery() ? ' infrangible-badges-gallery' : '');
+?>
+<?php if ($content !== ''): ?>
+<<?= /* @noEscape */ $tag ?> class="<?= /* @noEscape */ $class ?>">
+    <?= /* @noEscape */ $content ?>
+<?php endif; ?>
+    <?php foreach ($block->getBadgesByPosition() as $position => $badges): ?>
+        <span class="infrangible-badges infrangible-badges-<?= $escaper->escapeHtmlAttr($position) ?>"
+            data-infrangible-badges>
+            <?php foreach ($badges as $badge): ?>
+                <?php $style = $badge->getStyle(); ?>
+                <span class="infrangible-badge infrangible-badge-<?= $escaper->escapeHtmlAttr($badge->getCode()) ?>
+                    infrangible-badge-shape-<?= $escaper->escapeHtmlAttr($badge->getShape()) ?>"
+                    <?php if ($style !== ''): ?>style="<?= $escaper->escapeHtmlAttr($style) ?>"<?php endif; ?>>
+                    <?= $escaper->escapeHtml($block->getLabel($badge)) ?>
+                </span>
+            <?php endforeach; ?>
+        </span>
+    <?php endforeach; ?>
+<?php if ($content !== ''): ?>
+</<?= /* @noEscape */ $tag ?>>
+<?php endif; ?>
