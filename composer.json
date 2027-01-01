@@ -1,0 +1,45 @@
+{
+    "name": "infrangible/m2-catalog-product-badge-hyva",
+    "description": "Shows the badges New, Sale and Sold Out of Product Badges on the product images of stores with the Hyvä theme.",
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "license": "MIT",
+    "keywords": [
+        "Magento",
+        "Magento 2",
+        "Adobe Commerce",
+        "Hyvä",
+        "Product badges",
+        "Product labels",
+        "Hyvä support for Product Badges"
+    ],
+    "homepage": "https://www.infrangible.dev/modules/catalog-product-badge-hyva",
+    "authors": [
+        {
+            "name": "Andreas Knollmann",
+            "email": "a.knollmann@infrangible.dev",
+            "homepage": "https://www.infrangible.dev",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "hyva-themes/magento2-compat-module-fallback": "~1.1.0",
+        "hyva-themes/magento2-theme-module": "~1.3.11||~1.4.0||~1.5.0",
+        "infrangible/m2-catalog-product-badge": "~1.1.0",
+        "infrangible/m2-foundation": "~3.0.1",
+        "magento/framework": "~103.0.6",
+        "magento/module-catalog": "~104.0.6"
+    },
+    "require-dev": {
+        "infrangible/phpstan-magento": "~1.2.0"
+    },
+    "autoload": {
+        "files": [
+            "src/registration.php"
+        ],
+        "psr-4": {
+            "Infrangible\\CatalogProductBadgeHyva\\": "src"
+        }
+    }
+}
